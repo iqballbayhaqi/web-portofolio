@@ -10,13 +10,37 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.0.3
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            cd /var/www/balee.web.id
-            git pull origin main
-            echo "Deploy selesai: $(date)"
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Static export: writes the finished site (HTML, CSS, JS, assets, data.json,
+      # admin dashboard, .htaccess) to out/.
+      - name: Build
+        run: npm run build
+
+      # The VPS only serves files, so Node is not needed there. out/ is copied over
+      # the web root; --delete removes files from the old site that no longer exist
+      # (index.html is rebuilt, content.js / script.js / style.css are gone).
+      # .git is kept so the folder can still be inspected or rolled back by hand.
+      - name: Upload to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          DEPLOY_PATH: /var/www/balee.web.id
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete --exclude='.git' \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            out/ "$VPS_USER@$VPS_HOST:$DEPLOY_PATH/"
+          echo "Deploy selesai: $(date)"

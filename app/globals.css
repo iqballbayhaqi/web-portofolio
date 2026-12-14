@@ -1,3 +1,6 @@
+@tailwind base;
+@tailwind components;
+
 /* ========================================
    CUSTOM STYLES
    Portfolio - Iqbal Baihaqi Abdullah
@@ -614,3 +617,6 @@ textarea:-webkit-autofill:focus {
 #portfolio-grid {
     transition: height 0.4s ease;
 }
+
+
+@tailwind utilities;
