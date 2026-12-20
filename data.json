@@ -392,6 +392,31 @@
         "demo": "https://komik.balee.web.id/",
         "github": null
       }
+    },
+    {
+      "id": 16,
+      "title": "Petak Umpet Muka Legend",
+      "subtitle": "Roblox Game",
+      "description": "Game survival petak umpet di Roblox: pemain bersembunyi, mencari kunci, dan berusaha kabur dari kejaran muka legend. Satu server bisa diisi hingga 50 pemain.",
+      "image": "assets/portfolio/petak-umpet-muka-legend.png",
+      "category": [
+        "game"
+      ],
+      "type": "Freelance",
+      "year": "2026",
+      "color": "pink-500",
+      "logo": "PU",
+      "logoType": "text",
+      "technologies": [
+        "Roblox Studio",
+        "Lua"
+      ],
+      "featured": false,
+      "longDescription": "Petak Umpet Muka Legend adalah game petak umpet bergenre survival dan escape di platform Roblox. Pemain harus bersembunyi, mencari kunci, dan melarikan diri dari kejaran muka legend sebelum tertangkap.\n\nGame ini dirilis pada November 2026 lewat grup Roblox OhMyKeiKei dan terus mendapat update. Per Desember 2026, game ini sudah dikunjungi lebih dari 300 ribu kali dan difavoritkan lebih dari 2 ribu pemain.",
+      "links": {
+        "demo": "https://www.roblox.com/games/71308584757260/Petak-Umpet-Muka-Legend",
+        "github": null
+      }
     }
   ],
   

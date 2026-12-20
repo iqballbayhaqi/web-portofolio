@@ -150,6 +150,8 @@ const TECH: Record<string, [string, string]> = {
   Figma: ["devicon-figma-plain", "#F24E1E"],
   "Go (Programming Language)": ["devicon-go-original-wordmark", "#00ADD8"],
   AngularJS: ["devicon-angularjs-plain", "#DD0031"],
+  "Roblox Studio": ["devicon-lua-plain", "#00A2FF"],
+  Lua: ["devicon-lua-plain", "#6B7CFF"],
   Java: ["devicon-java-plain", "#007396"],
 };
 
