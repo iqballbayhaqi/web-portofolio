@@ -21,12 +21,16 @@ import {
 } from "@/components/Icons";
 import { asset, calculateDuration, data, sortedPortfolio, techColor, techIcon, tint } from "@/lib/data";
 import type { Education, Experience, HirePlatform } from "@/lib/data";
+import { homeJsonLd } from "@/lib/seo";
 
 const { profile, stats, skills, social, experience, education, hirePlatforms, portfolioFilters } = data;
 
 export default function Home() {
   return (
     <>
+      {homeJsonLd.map((block, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }} />
+      ))}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[10001] focus:px-4 focus:py-2 focus:bg-accent focus:text-dark focus:rounded-lg"
@@ -91,14 +95,17 @@ function Hero() {
           <p className="hero-subtitle font-mono text-accent text-sm md:text-base tracking-widest">{profile.title}</p>
         </div>
         <div className="overflow-hidden">
-          <h1 className="hero-title font-display text-5xl md:text-7xl lg:text-9xl font-bold leading-none tracking-tight">{profile.name}</h1>
+          <h1 className="hero-title font-display text-5xl md:text-7xl lg:text-9xl font-bold leading-none tracking-tight">
+            {profile.name}
+            <span className="sr-only"> - {profile.title} di Jakarta</span>
+          </h1>
         </div>
         <div className="overflow-hidden mt-6 md:mt-8">
           <p className="hero-desc text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
             <span className="hero-description-text">{profile.heroDescription}</span>
             {company && (
               <span className="hero-company-line">
-                {" "}Currently building products at <span className="hero-company text-accent font-semibold">{company}</span>.
+                {" "}Saat ini bekerja di <span className="hero-company text-accent font-semibold">{company}</span>.
               </span>
             )}
           </p>
@@ -148,12 +155,7 @@ function About() {
               One Line at a Time
             </h2>
             <div className="space-y-6 text-text-secondary text-lg leading-relaxed">
-              <p>
-                I&apos;m a passionate Software Engineer with over 5 years of experience building scalable, high-performance web
-                applications that serve millions of users daily — most recently at{" "}
-                <span className="text-white font-medium">OLX Indonesia</span>. I&apos;m currently open to new opportunities and
-                freelance work.
-              </p>
+              <p className="about-bio">{profile.bio}</p>
               <p>
                 My journey began as a Game Developer with Unity &amp; C#, evolved into Full Stack development, and now I specialize
                 in Frontend technologies including React.js, Next.js, and TypeScript. I&apos;m driven by creating seamless user
@@ -180,9 +182,9 @@ function About() {
               <div className="relative w-full h-full bg-gradient-to-br from-dark-light to-dark rounded-lg overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/assets/img/photo_profile.png"
-                  alt="Foto Iqbal Baihaqi Abdullah - Software Engineer dan Frontend Developer Indonesia"
-                  className="w-full h-full object-cover object-center"
+                  src={asset(profile.photo || "assets/img/photo_profile.png")}
+                  alt={`${profile.name}, ${profile.title} di Jakarta`}
+                  className="about-photo w-full h-full object-cover object-center"
                   loading="lazy"
                   width={400}
                   height={400}

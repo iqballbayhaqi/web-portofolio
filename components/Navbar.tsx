@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import ThemeToggle from "./ThemeToggle";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -83,7 +84,9 @@ export default function Navbar() {
             ))}
           </div>
 
-          <button
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <button
             id="menu-toggle"
             className={`md:hidden flex flex-col gap-1.5 p-2${menuOpen ? " active" : ""}`}
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
@@ -93,6 +96,7 @@ export default function Navbar() {
             <span className="w-6 h-0.5 bg-white transition-all duration-300" />
             <span className="w-6 h-0.5 bg-white transition-all duration-300" />
           </button>
+          </div>
         </div>
       </nav>
 

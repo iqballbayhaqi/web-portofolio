@@ -40,12 +40,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        dark: "#0a0a0a",
-        "dark-light": "#141414",
-        accent: "#00ff88",
-        "accent-dim": "#00cc6a",
-        "text-primary": "#ffffff",
-        "text-secondary": "#a1a1aa",
+        // Theme tokens live in app/globals.css (:root and [data-theme="light"]).
+        dark: "rgb(var(--surface-rgb) / <alpha-value>)",
+        "dark-light": "rgb(var(--surface-raised-rgb) / <alpha-value>)",
+        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
+        "accent-dim": "var(--accent-dim)",
+        "text-primary": "var(--ink)",
+        "text-secondary": "rgb(var(--muted-rgb) / <alpha-value>)",
       },
       fontFamily: {
         display: ["Clash Display", "sans-serif"],

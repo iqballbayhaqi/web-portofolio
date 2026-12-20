@@ -17,6 +17,12 @@ export type Project = {
   technologies: string[];
   featured?: boolean;
   links: { demo?: string | null; github?: string | null };
+  // Optional fields shown on the project detail page.
+  slug?: string;
+  role?: string;
+  longDescription?: string;
+  features?: string[];
+  gallery?: string[];
 };
 export type Experience = {
   id: number;
@@ -142,6 +148,8 @@ const TECH: Record<string, [string, string]> = {
   Vercel: ["devicon-vercel-plain", "#ffffff"],
   Git: ["devicon-git-plain", "#F05032"],
   Figma: ["devicon-figma-plain", "#F24E1E"],
+  "Go (Programming Language)": ["devicon-go-original-wordmark", "#00ADD8"],
+  AngularJS: ["devicon-angularjs-plain", "#DD0031"],
   Java: ["devicon-java-plain", "#007396"],
 };
 
@@ -184,3 +192,24 @@ export function sortedPortfolio(items: Project[]): Project[] {
     return parseInt(b.year) - parseInt(a.year);
   });
 }
+
+/**
+ * URL slug for a project's detail page: an explicit `slug` wins, otherwise it is
+ * derived from the title ("Maca Qur'an" → "maca-quran"). Same rule the dashboard
+ * hint describes, so existing links keep working.
+ */
+export function projectSlug(project: Pick<Project, "slug" | "title" | "id">): string {
+  const source = String(project.slug || project.title || project.id || "");
+  return source
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/['\u2019]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export const projectUrl = (project: Pick<Project, "slug" | "title" | "id">) => `/project/${projectSlug(project)}/`;
+
+/** The current job (first `isCurrent` entry), used for structured data. */
+export const currentJob = () => data.experience.find((e) => e.isCurrent);

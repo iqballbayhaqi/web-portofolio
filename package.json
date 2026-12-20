@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve@latest out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:seo": "next build && python -m unittest discover -s tests"
   },
   "dependencies": {
     "devicon": "^2.18.0",

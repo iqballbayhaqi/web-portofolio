@@ -4,16 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { PortfolioFilter, Project } from "@/lib/data";
-import { asset, techColor, techIcon, tint } from "@/lib/data";
+import ProjectLogo from "./ProjectLogo";
+import { asset, projectUrl, techColor, techIcon, tint } from "@/lib/data";
 import {
-  ChartIcon,
+  ArrowRightIcon,
   ExternalIcon,
+  EyeIcon,
   GithubIcon,
   GlobeIcon,
   ItchIcon,
   PhoneIcon,
   PlayIcon,
-  PuzzleIcon,
 } from "./Icons";
 
 const FILTER_ICONS: Record<string, (p: { className?: string }) => React.ReactElement> = {
@@ -21,32 +22,6 @@ const FILTER_ICONS: Record<string, (p: { className?: string }) => React.ReactEle
   phone: PhoneIcon,
   play: PlayIcon,
 };
-const PROJECT_ICONS: Record<string, (p: { className?: string }) => React.ReactElement> = {
-  chart: ChartIcon,
-  phone: PhoneIcon,
-  puzzle: PuzzleIcon,
-};
-
-function ProjectLogo({ project }: { project: Project }) {
-  const t = tint(project.color);
-  if (project.logoType === "text") {
-    return <div className={`text-5xl font-display font-bold text-${t} mb-2`}>{project.logo}</div>;
-  }
-  if (project.logoType === "devicon") {
-    return (
-      <div className={`w-16 h-16 mx-auto mb-3 bg-${project.color}/20 rounded-2xl flex items-center justify-center`}>
-        <i className={`devicon-${project.logo}-plain text-3xl text-${t}`} />
-      </div>
-    );
-  }
-  const Icon = PROJECT_ICONS[project.logo] ?? ChartIcon;
-  return (
-    <div className={`w-16 h-16 mx-auto mb-3 bg-${project.color}/20 rounded-2xl flex items-center justify-center`}>
-      <Icon className={`w-8 h-8 text-${t}`} />
-    </div>
-  );
-}
-
 function ProjectCard({ project }: { project: Project }) {
   const c = project.color;
   const t = tint(c);
@@ -76,6 +51,14 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
         <div className="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-4">
+          <a
+            href={projectUrl(project)}
+            aria-label={`Detail ${project.title}`}
+            title="Lihat detail"
+            className={`w-12 h-12 bg-${c} rounded-full flex items-center justify-center text-dark hover:scale-110 transition-transform`}
+          >
+            <EyeIcon />
+          </a>
           {project.links.demo && (
             <a
               href={project.links.demo}
@@ -105,7 +88,9 @@ function ProjectCard({ project }: { project: Project }) {
           <span className={`px-2 py-1 bg-${c}/10 rounded text-xs text-${t} font-mono`}>{project.type}</span>
           <span className="px-2 py-1 bg-purple-500/10 rounded text-xs text-purple-400 font-mono">{project.year}</span>
         </div>
-        <h3 className={`font-display text-xl font-bold mb-2 group-hover:text-${t} transition-colors`}>{project.title}</h3>
+        <h3 className={`font-display text-xl font-bold mb-2 group-hover:text-${t} transition-colors`}>
+          <a href={projectUrl(project)}>{project.title}</a>
+        </h3>
         <p className="text-text-secondary text-sm mb-4 line-clamp-2">{project.description}</p>
         <div className="flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
@@ -115,6 +100,13 @@ function ProjectCard({ project }: { project: Project }) {
             </span>
           ))}
         </div>
+        <a
+          href={projectUrl(project)}
+          className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-accent hover:gap-3 transition-all"
+        >
+          Lihat detail
+          <ArrowRightIcon className="w-4 h-4" />
+        </a>
       </div>
     </div>
   );

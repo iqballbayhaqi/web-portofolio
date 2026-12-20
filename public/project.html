@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<title>Detail Proyek | Iqbal Baihaqi Abdullah</title>
+<script>
+  // Old detail links were project.html?p=<slug>; they now live at /project/<slug>/.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var slug = (params.get('p') || params.get('id') || '').trim().toLowerCase();
+    location.replace(slug ? '/project/' + encodeURIComponent(slug) + '/' : '/#portfolio');
+  })();
+</script>
+</head>
+<body>
+<p><a href="/#portfolio">Lihat portfolio</a></p>
+</body>
+</html>
