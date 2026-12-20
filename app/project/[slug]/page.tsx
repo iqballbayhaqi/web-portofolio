@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import Lightbox from "@/components/Lightbox";
 import ProjectLogo from "@/components/ProjectLogo";
 import { SubpageFooter, SubpageNav } from "@/components/Subpage";
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ExternalIcon, GithubIcon } from "@/components/Icons";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ExternalIcon, GithubIcon, PlayIcon } from "@/components/Icons";
 import { asset, data, projectSlug, projectUrl, sortedPortfolio, techColor, techIcon, tint } from "@/lib/data";
-import type { Project } from "@/lib/data";
+import type { CreatorVideo, Project } from "@/lib/data";
+import { renderArticle } from "@/lib/article";
 
 // Every project gets its own static page at /project/<slug>/; unknown slugs 404.
 export const dynamicParams = false;
@@ -35,23 +36,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-function paragraphs(text: string) {
-  return text
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .map((p, i) => (
-      <p key={i}>
-        {p.split("\n").map((line, j, lines) => (
-          <span key={j}>
-            {line}
-            {j < lines.length - 1 && <br />}
-          </span>
-        ))}
-      </p>
-    ));
-}
-
 function InfoRow({ label, children }: { label: string; children?: React.ReactNode }) {
   if (!children) return null;
   return (
@@ -59,6 +43,42 @@ function InfoRow({ label, children }: { label: string; children?: React.ReactNod
       <dt className="text-text-secondary text-sm">{label}</dt>
       <dd className="text-sm font-medium text-right">{children}</dd>
     </div>
+  );
+}
+
+function VideoCard({ video }: { video: CreatorVideo }) {
+  const thumb = video.thumbnail ? asset(video.thumbnail) : `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
+  const watch = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+  return (
+    <article className="group bg-dark-light rounded-2xl overflow-hidden border border-white/5 hover:border-accent/30 transition-all duration-300 hover:-translate-y-1 flex flex-col">
+      <a
+        href={watch}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-youtube-modal={video.youtubeId}
+        data-youtube-title={video.title}
+        className="relative block aspect-video overflow-hidden"
+        aria-label={`Putar video: ${video.title}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={thumb} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <span className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+          <span className="w-14 h-14 rounded-full bg-[#ff0033] text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+            <PlayIcon className="w-7 h-7" />
+          </span>
+        </span>
+      </a>
+      <div className="p-4 flex flex-col gap-2 flex-1">
+        <h3 className="text-sm font-semibold leading-snug line-clamp-2">{video.title}</h3>
+        {video.channelUrl ? (
+          <a href={video.channelUrl} target="_blank" rel="noopener noreferrer" className="mt-auto text-xs font-mono text-text-secondary hover:text-accent transition-colors">
+            {video.channel}
+          </a>
+        ) : (
+          <p className="mt-auto text-xs font-mono text-text-secondary">{video.channel}</p>
+        )}
+      </div>
+    </article>
   );
 }
 
@@ -107,6 +127,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const gallery = (project.gallery || []).filter(Boolean);
   const features = (project.features || []).filter(Boolean);
+  const videos = (project.videos || []).filter((v) => v.youtubeId);
   const c = project.color;
   const accentText = `text-${tint(c)}`;
   const demo = project.links.demo;
@@ -125,6 +146,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     keywords: project.technologies.join(", "),
     creator: { "@type": "Person", "@id": `${siteUrl}/#person`, name: data.profile.name },
     ...(demo ? { sameAs: demo } : {}),
+    ...(videos.length
+      ? {
+          subjectOf: videos.map((v) => ({
+            "@type": "VideoObject",
+            name: v.title,
+            url: `https://www.youtube.com/watch?v=${v.youtubeId}`,
+            embedUrl: `https://www.youtube.com/embed/${v.youtubeId}`,
+            thumbnailUrl: v.thumbnail ? `${siteUrl}${asset(v.thumbnail)}` : `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+            author: { "@type": "Person", name: v.channel, ...(v.channelUrl ? { url: v.channelUrl } : {}) },
+          })),
+        }
+      : {}),
   };
 
   return (
@@ -197,7 +230,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="grid lg:grid-cols-3 gap-10 lg:gap-14">
               <article className="lg:col-span-2 min-w-0">
                 <p className="font-mono text-accent text-sm tracking-widest mb-4">{"// TENTANG PROYEK"}</p>
-                <div className="pd-prose text-text-secondary text-lg leading-relaxed">{paragraphs(project.longDescription || project.description)}</div>
+                <div
+                  className="article-prose text-text-secondary text-lg leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: renderArticle(project.longDescription || project.description, videos) }}
+                />
 
                 {features.length > 0 && (
                   <>
@@ -267,6 +303,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </div>
               </aside>
             </div>
+
+            {videos.length > 0 && (
+              <section className="mt-20" aria-labelledby="videos-heading">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                  <div>
+                    <p className="font-mono text-accent text-sm tracking-widest mb-3">{"// DIMAINKAN KREATOR"}</p>
+                    <h2 id="videos-heading" className="font-display text-3xl font-bold">
+                      Dimainkan <span className="text-accent">YouTuber</span>
+                    </h2>
+                  </div>
+                  <p className="font-mono text-xs text-text-secondary">
+                    {videos.length} video · {new Set(videos.map((v) => v.channel)).size} channel
+                  </p>
+                </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {videos.map((v) => (
+                    <VideoCard key={v.youtubeId} video={v} />
+                  ))}
+                </div>
+              </section>
+            )}
 
             {all.length > 1 && (
               <nav aria-label="Navigasi proyek" className="mt-20 grid sm:grid-cols-2 gap-4">

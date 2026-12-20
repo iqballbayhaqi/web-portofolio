@@ -96,6 +96,20 @@ class SEOTests(unittest.TestCase):
             self.assertIn(game['title'], page)
         self.assertIn('href="/games/"', self.html)
 
+    def test_creator_videos(self):
+        for project in self.data['portfolio']:
+            videos = project.get('videos') or []
+            if not videos:
+                continue
+            slug = re.sub(r'[^a-z0-9]+', '-', re.sub(r"['\u2019]", '', (project.get('slug') or project['title']).lower())).strip('-')
+            page = read(f'project/{slug}/index.html')
+            self.assertEqual(len(re.findall(r'data-youtube-modal="', page)), len(videos))
+            work = next(block for block in json_ld(page) if block.get('@type') == 'CreativeWork')
+            self.assertEqual([v['url'][-11:] for v in work['subjectOf']], [v['youtubeId'] for v in videos])
+            for video in videos:
+                if video.get('thumbnail'):
+                    self.assertTrue((OUT / video['thumbnail']).is_file(), video['thumbnail'])
+
 
 if __name__ == '__main__':
     unittest.main()

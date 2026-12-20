@@ -116,8 +116,20 @@ const SCHEMA = [
             { key: 'featured', label: 'Tampilkan sebagai unggulan', type: 'bool' },
             { key: 'slug', label: 'Slug halaman detail', type: 'text', hint: 'Opsional. Kosongkan untuk memakai judul, mis. komikhub → /project/komikhub/' },
             { key: 'role', label: 'Peran saya', type: 'text', hint: 'Opsional, tampil di halaman detail. Mis. Frontend Developer' },
-            { key: 'longDescription', label: 'Deskripsi lengkap', type: 'textarea', hint: 'Opsional, halaman detail. Pisahkan paragraf dengan baris kosong.' },
+            { key: 'longDescription', label: 'Artikel (Tentang Proyek)', type: 'textarea', rows: 14,
+              hint: 'Markdown. ## Judul, **tebal**, - daftar, > kutipan, [teks](url). Gambar/GIF: ![alt](assets/foto.gif "Caption"). Video: ![alt](assets/klip.mp4). Video seperti GIF: ![gif:alt](assets/klip.mp4). Link YouTube sendirian di satu baris jadi embed.' },
             { key: 'features', label: 'Fitur / kontribusi', type: 'stringlist', hint: 'Opsional, tampil sebagai daftar di halaman detail.' },
+            {
+                key: 'videos', label: 'Video kreator (YouTube)', type: 'objectlist', titleKey: 'title',
+                newItem: () => ({ youtubeId: '', title: '', channel: '', channelUrl: '', thumbnail: '' }),
+                fields: [
+                    { key: 'youtubeId', label: 'ID video YouTube', type: 'text', hint: 'Bagian setelah youtu.be/, mis. yF2jaE6uD4A' },
+                    { key: 'title', label: 'Judul video', type: 'text' },
+                    { key: 'channel', label: 'Nama channel', type: 'text' },
+                    { key: 'channelUrl', label: 'URL channel', type: 'url' },
+                    { key: 'thumbnail', label: 'Thumbnail', type: 'image', hint: 'Opsional. Kosongkan untuk memakai thumbnail dari YouTube.' },
+                ]
+            },
             { key: 'gallery', label: 'Galeri screenshot', type: 'stringlist', hint: 'Opsional. Satu path gambar per baris, mis. assets/portfolio/komikhub-2.png' },
             {
                 key: 'links', label: 'Tautan', type: 'object',
@@ -518,7 +530,7 @@ function renderField(f, path, ctx) {
     /* --- textarea --- */
     if (f.type === 'textarea') {
         wrap.append(h('textarea', {
-            class: 'control', value: value ?? '', placeholder: f.placeholder || '',
+            class: 'control', value: value ?? '', placeholder: f.placeholder || '', rows: f.rows || 4,
             oninput: e => setPath(path, e.target.value)
         }), fieldHint(f));
         return wrap;

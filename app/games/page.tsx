@@ -68,6 +68,14 @@ function GameCard({ game }: { game: Project }) {
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className={`px-2.5 py-1 bg-${c}/10 rounded text-xs text-${t} font-mono`}>{game.type}</span>
           <span className="px-2.5 py-1 bg-purple-500/10 rounded text-xs text-purple-400 font-mono">{game.year}</span>
+          {game.videos && game.videos.length > 0 && (
+            <a
+              href={`${projectUrl(game)}#videos-heading`}
+              className="px-2.5 py-1 bg-[#ff0033]/10 rounded text-xs text-[#ff4d6d] font-mono inline-flex items-center gap-1 hover:bg-[#ff0033]/20 transition-colors"
+            >
+              <PlayIcon className="w-3.5 h-3.5" /> {game.videos.length} video YouTuber
+            </a>
+          )}
         </div>
         <h2 className={`font-display text-2xl md:text-3xl font-bold group-hover:text-${t} transition-colors`}>
           <a href={projectUrl(game)}>{game.title}</a>

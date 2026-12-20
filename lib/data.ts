@@ -23,6 +23,16 @@ export type Project = {
   longDescription?: string;
   features?: string[];
   gallery?: string[];
+  /** Videos by other creators playing / featuring the project (YouTube). */
+  videos?: CreatorVideo[];
+};
+export type CreatorVideo = {
+  youtubeId: string;
+  title: string;
+  channel: string;
+  channelUrl?: string;
+  /** Local thumbnail; falls back to YouTube's own when empty. */
+  thumbnail?: string | null;
 };
 export type Experience = {
   id: number;
