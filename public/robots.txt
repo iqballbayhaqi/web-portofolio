@@ -2,5 +2,5 @@
 User-agent: *
 Allow: /
 
-# admin.html uses a noindex meta tag; allow crawling so bots can read it.
+# /admin/ uses a noindex meta tag; allow crawling so bots can read it.
 Sitemap: https://balee.web.id/sitemap.xml

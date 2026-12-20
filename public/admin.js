@@ -451,6 +451,10 @@ function renderField(f, path, ctx) {
         const meta = h('div', { class: 'img-meta' });
         const preview = h('div', { class: 'img-preview' }, frame, meta);
 
+        // data.json paths are relative to the site root ("assets/x.png"), but the
+        // dashboard lives at /admin/, so resolve them against "/" before loading.
+        const fromRoot = v => /^(https?:\/\/|\/\/|data:|\/)/i.test(v) ? v : '/' + v;
+
         const update = (raw) => {
             const v = (raw || '').trim();
             frame.className = 'img-frame empty';
@@ -480,7 +484,7 @@ function renderField(f, path, ctx) {
                 meta.replaceChildren(
                     h('div', { class: 'ok', text: `${img.naturalWidth} × ${img.naturalHeight} px` }),
                     h('div', { text: v }),
-                    h('a', { href: v, target: '_blank', rel: 'noopener noreferrer', text: 'buka ukuran penuh ↗' })
+                    h('a', { href: fromRoot(v), target: '_blank', rel: 'noopener noreferrer', text: 'buka ukuran penuh ↗' })
                 );
             };
             img.onerror = () => {
@@ -491,7 +495,7 @@ function renderField(f, path, ctx) {
                     h('div', { text: v })
                 );
             };
-            img.src = v;
+            img.src = fromRoot(v);
         };
 
         let timer;
@@ -780,7 +784,7 @@ function start(json) {
 async function load() {
     const msg = $('gate-msg');
     try {
-        const res = await fetch('data.json', { cache: 'no-store' });
+        const res = await fetch('/data.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         start(await res.json());
     } catch (err) {

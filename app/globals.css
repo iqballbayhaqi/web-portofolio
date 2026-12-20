@@ -1,6 +1,12 @@
 @tailwind base;
 @tailwind components;
 
+/* Body styling for the site pages (the root <body> carries no classes, so the
+   /admin/ dashboard keeps its own look). */
+@layer base {
+    body { @apply bg-dark text-text-primary font-body antialiased overflow-x-hidden; }
+}
+
 /* Theme tokens: dark retains the original portfolio palette. */
 :root {
     color-scheme: dark;
