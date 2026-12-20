@@ -60,8 +60,10 @@ class SEOTests(unittest.TestCase):
         tree = ET.parse(OUT / 'sitemap.xml')
         urls = [x.text for x in tree.findall('{*}url/{*}loc')]
         self.assertEqual(urls[0], f'{SITE}/')
-        self.assertEqual(len(urls), 1 + len(self.data['portfolio']))
-        for url in urls[1:]:
+        self.assertIn(f'{SITE}/games/', urls)
+        projects = [u for u in urls if '/project/' in u]
+        self.assertEqual(len(projects), len(self.data['portfolio']))
+        for url in projects:
             self.assertRegex(url, rf'^{re.escape(SITE)}/project/[a-z0-9-]+/$')
             self.assertTrue((OUT / url[len(SITE) + 1:] / 'index.html').is_file(), url)
 
@@ -81,6 +83,18 @@ class SEOTests(unittest.TestCase):
         work = next(block for block in json_ld(page) if block.get('@type') == 'CreativeWork')
         self.assertEqual(work['name'], 'KomikHub')
         self.assertEqual(work['creator']['@id'], f'{SITE}/#person')
+
+    def test_games_page(self):
+        page = read('games/index.html')
+        self.assertIn(f'<link rel="canonical" href="{SITE}/games/"', page)
+        self.assertEqual(len(re.findall(r'<h1\b', page)), 1)
+        games = [p for p in self.data['portfolio'] if 'game' in p['category']]
+        collection = next(block for block in json_ld(page) if block.get('@type') == 'CollectionPage')
+        self.assertEqual([i['name'] for i in collection['mainEntity']['itemListElement']], [g['title'] for g in sorted(
+            games, key=lambda g: (not g.get('featured'), -int(g['year'])))])
+        for game in games:
+            self.assertIn(game['title'], page)
+        self.assertIn('href="/games/"', self.html)
 
 
 if __name__ == '__main__':

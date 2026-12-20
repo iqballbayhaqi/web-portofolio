@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site}/`,
       images: [`${site}${asset(data.profile.photo || "assets/img/photo_profile.png")}`],
     },
+    { url: `${site}/games/` },
     ...sortedPortfolio(data.portfolio).map((project) => ({
       url: `${site}${projectUrl(project)}`,
       ...(project.image ? { images: [`${site}${asset(project.image)}`] } : {}),

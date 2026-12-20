@@ -72,6 +72,7 @@ export default function Home() {
           <nav aria-label="Footer Links" className="flex gap-4 text-sm text-text-secondary">
             <a href="#about" className="hover:text-accent transition-colors">About</a>
             <a href="#portfolio" className="hover:text-accent transition-colors">Portfolio</a>
+            <a href="/games/" className="hover:text-accent transition-colors">Games</a>
             <a href="#contact" className="hover:text-accent transition-colors">Contact</a>
             <a href={social.github} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">GitHub</a>
             <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">LinkedIn</a>

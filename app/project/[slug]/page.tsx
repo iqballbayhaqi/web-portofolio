@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Lightbox from "@/components/Lightbox";
 import ProjectLogo from "@/components/ProjectLogo";
-import ThemeToggle from "@/components/ThemeToggle";
+import { SubpageFooter, SubpageNav } from "@/components/Subpage";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ExternalIcon, GithubIcon } from "@/components/Icons";
 import { asset, data, projectSlug, projectUrl, sortedPortfolio, techColor, techIcon, tint } from "@/lib/data";
 import type { Project } from "@/lib/data";
@@ -130,27 +130,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[10001] focus:px-4 focus:py-2 focus:bg-accent focus:text-dark focus:rounded-lg"
-      >
-        Langsung ke konten utama
-      </a>
-
-      <nav className="sticky top-0 z-50 px-6 md:px-12 py-4 border-b border-white/5 backdrop-blur" style={{ background: "var(--navbar-surface)" }} aria-label="Menu Utama">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <a href="/" className="font-display text-xl font-bold tracking-tight hover:text-accent transition-colors" aria-label="Beranda">
-            IB<span className="text-accent">.</span>
-          </a>
-          <div className="flex items-center gap-3">
-            <a href="/#portfolio" className="hidden sm:inline-flex items-center gap-2 text-sm text-text-secondary hover:text-accent transition-colors">
-              <ArrowLeftIcon className="w-4 h-4" />
-              Semua proyek
-            </a>
-            <ThemeToggle />
-          </div>
-        </div>
-      </nav>
+      <SubpageNav />
 
       <main id="main-content" className="px-6 md:px-12 pt-10 pb-24">
         <Lightbox>
@@ -326,18 +306,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Lightbox>
       </main>
 
-      <footer className="py-8 px-6 border-t border-white/5" role="contentinfo">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-text-secondary text-sm">
-            © 2026 <strong>{data.profile.name}</strong> - Software Engineer.
-          </p>
-          <nav aria-label="Footer Links" className="flex gap-4 text-sm text-text-secondary">
-            <a href="/#about" className="hover:text-accent transition-colors">About</a>
-            <a href="/#portfolio" className="hover:text-accent transition-colors">Portfolio</a>
-            <a href="/#contact" className="hover:text-accent transition-colors">Contact</a>
-          </nav>
-        </div>
-      </footer>
+      <SubpageFooter />
     </>
   );
 }

@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { PortfolioFilter, Project } from "@/lib/data";
 import ProjectLogo from "./ProjectLogo";
-import { asset, projectUrl, techColor, techIcon, tint } from "@/lib/data";
+import { ITCH_URL, asset, projectUrl, techColor, techIcon, tint } from "@/lib/data";
 import {
   ArrowRightIcon,
   ExternalIcon,
@@ -200,7 +200,16 @@ export default function Portfolio({ projects, filters }: { projects: Project[]; 
           );
         })}
         <a
-          href="https://iqbalbaihaqi.itch.io/"
+          href="/games/"
+          className="px-6 py-3 rounded-full font-mono text-sm transition-all duration-300 bg-dark border border-accent/40 text-accent hover:bg-accent/10"
+        >
+          <span className="flex items-center gap-2">
+            Halaman Games
+            <ArrowRightIcon className="w-4 h-4" />
+          </span>
+        </a>
+        <a
+          href={ITCH_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="px-6 py-3 rounded-full font-mono text-sm transition-all duration-300 bg-dark border border-white/10 text-text-secondary hover:border-accent/50 hover:text-accent"

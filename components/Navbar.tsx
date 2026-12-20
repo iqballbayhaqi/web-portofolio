@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollToPlugin);
 const LINKS = [
   ["#about", "ABOUT"],
   ["#portfolio", "PORTFOLIO"],
+  ["/games/", "GAMES"],
   ["#skills", "SKILLS"],
   ["#projects", "EXPERIENCE"],
   ["#education", "EDUCATION"],

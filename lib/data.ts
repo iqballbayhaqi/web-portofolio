@@ -213,3 +213,17 @@ export const projectUrl = (project: Pick<Project, "slug" | "title" | "id">) => `
 
 /** The current job (first `isCurrent` entry), used for structured data. */
 export const currentJob = () => data.experience.find((e) => e.isCurrent);
+
+export const ITCH_URL = "https://iqbalbaihaqi.itch.io/";
+
+/** Portfolio items filed under the "game" filter. */
+export const gameProjects = () => sortedPortfolio(data.portfolio).filter((p) => p.category.includes("game"));
+
+const GAME_TECH = ["Unity", "Godot", "Roblox Studio", "Game Design", "Construct"];
+
+/** Jobs that involved game development (by title or tech stack). */
+export const gameExperience = () =>
+  data.experience.filter((e) => /game/i.test(e.position) || e.technologies.some((t) => GAME_TECH.includes(t)));
+
+/** The "Game Development" skill group, if there is one. */
+export const gameSkills = () => data.skills.find((s) => s.id === "game" || /game/i.test(s.title));
