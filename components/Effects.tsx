@@ -65,21 +65,26 @@ export default function Effects() {
         });
 
         // Batched so the stagger restarts for each group that scrolls in together.
+        // The card's CSS `transition: all 0.5s` would trail every GSAP frame by half
+        // a second, so it is switched off for the intro and restored afterwards,
+        // together with the inline transform (which would otherwise block the
+        // CSS hover lift).
         const cards = gsap.utils.toArray<HTMLElement>(".portfolio-card");
         if (cards.length) {
-          gsap.set(cards, { y: 60, opacity: 0, scale: 0.95 });
+          gsap.set(cards, { y: 30, opacity: 0, scale: 0.97, transition: "none" });
           ScrollTrigger.batch(cards, {
-            start: "top 90%",
+            start: "top 95%",
             once: true,
             onEnter: (batch) =>
               gsap.to(batch, {
                 y: 0,
                 opacity: 1,
                 scale: 1,
-                duration: 0.8,
-                stagger: { amount: 0.3 },
-                ease: "power4.out",
+                duration: 0.45,
+                stagger: { amount: 0.15 },
+                ease: "power3.out",
                 overwrite: "auto",
+                clearProps: "transform,opacity,transition",
               }),
           });
         }
